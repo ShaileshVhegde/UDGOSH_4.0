@@ -11,7 +11,7 @@ import { ArrowRight, CalendarDays, MapPin, Sparkles, Trophy, Users, Zap } from "
 import { useState } from "react";
 import { Link } from "react-router";
 
-const EVENT_DATE = new Date("2026-10-29T09:00:00");
+const EVENT_DATE = new Date("2026-11-05T09:00:00");
 
 const highlights = [
   {
@@ -22,8 +22,8 @@ const highlights = [
     icon: Zap,
   },
   {
-    title: "Amazing Cash Prizes",
-    description: "Exciting rewards, certificates, and attractive cash prizes for top performers",
+    title: "Awards & Recognition",
+    description: "Exciting trophies, certificates, and prestigious awards for top performers",
     mark: "02",
     tone: "bg-gradient-to-br from-[#FFF0F7] to-[#FFD6E8]/70 border-pink-200/60",
     icon: Trophy,
@@ -67,18 +67,6 @@ const badgeVariants: Variants = {
   },
 };
 
-const floatingSparkVariants: Variants = {
-  animate: {
-    y: [0, -6, 0],
-    rotate: [0, 8, 0],
-    transition: {
-      duration: 4,
-      repeat: Infinity,
-      ease: "easeInOut",
-    },
-  },
-};
-
 export default function Home() {
   const [isBannerDisplaying, setIsBannerDisplaying] = useState(false);
 
@@ -93,7 +81,7 @@ export default function Home() {
         <div className="pointer-events-none absolute -right-24 top-6 h-72 w-72 rounded-full bg-sunshine/25 blur-3xl" />
         <div className="pointer-events-none absolute -left-20 bottom-4 h-64 w-64 rounded-full bg-rose/15 blur-3xl" />
 
-        <div className="fest-container relative grid items-center gap-8 pb-10 pt-6 sm:gap-10 sm:pb-16 sm:pt-10 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12 lg:pt-12">
+        <div className="fest-container relative grid items-center gap-8 pb-10 pt-10 min-[440px]:pt-12 sm:gap-10 sm:pb-16 sm:pt-14 lg:grid-cols-[1.12fr_0.88fr] lg:gap-12 lg:pt-16">
           {/* Hero left content */}
           <div className="relative z-10">
             <motion.div
@@ -101,26 +89,9 @@ export default function Home() {
               animate="visible"
               transition={{ staggerChildren: 0.08 }}
             >
-              {/* College Cultural Fest pill */}
-              <motion.div variants={heroTitleVariants} className="mb-4 inline-flex items-center gap-2 rounded-full border border-ink/10 bg-white/90 px-3.5 py-1.5 text-xs font-semibold text-plum shadow-xs backdrop-blur-xs">
-                <Sparkles className="h-3.5 w-3.5 text-rose" />
-                <span>Inter-Collegiate Cultural Fest</span>
-              </motion.div>
-
               {/* Main UDGOSH 4.0 Hero Title with signature animation & typography */}
               <motion.div variants={heroTitleVariants} className="relative">
-                {/* Floating festival decorative spark */}
-                <motion.div
-                  variants={floatingSparkVariants}
-                  animate="animate"
-                  className="pointer-events-none absolute -top-4 right-16 hidden text-sunshine sm:block"
-                >
-                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor">
-                    <path d="M12 0L14.6 9.4L24 12L14.6 14.6L12 24L9.4 14.6L0 12L9.4 9.4L12 0Z" />
-                  </svg>
-                </motion.div>
-
-                <h1 className="font-display text-[3.75rem] font-extrabold leading-[0.92] tracking-[-0.04em] sm:text-7xl lg:text-8xl">
+                <h1 className="font-display text-[2.75rem] min-[380px]:text-[3.25rem] min-[440px]:text-6xl sm:text-7xl lg:text-8xl font-extrabold leading-[0.92] tracking-[-0.04em]">
                   <span className="relative inline-block">
                     {/* Subtle warm sunshine-yellow and pink lighting effect glow behind wordmark */}
                     <span
@@ -138,7 +109,7 @@ export default function Home() {
 
               <motion.p
                 variants={heroTitleVariants}
-                className="mt-4 max-w-xl font-display text-xl font-bold tracking-tight text-plum sm:text-2xl"
+                className="mt-1 sm:mt-3 max-w-xl font-display text-lg min-[380px]:text-xl font-bold tracking-tight text-plum sm:text-2xl"
               >
                 Celebrating the Spectrum of Talent
               </motion.p>
@@ -155,9 +126,15 @@ export default function Home() {
                 variants={heroTitleVariants}
                 className="mt-5 flex flex-col gap-2.5 sm:flex-row sm:flex-wrap sm:items-center"
               >
-                <div className="inline-flex items-center gap-2 rounded-2xl border border-ink/[0.08] bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[0_3px_0_0_rgba(42,31,45,0.06)]">
-                  <CalendarDays className="h-4 w-4 text-rose" />
-                  October 29, 2026
+                <div className="inline-flex flex-wrap items-center gap-2 rounded-2xl border border-ink/[0.08] bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[0_3px_0_0_rgba(42,31,45,0.06)]">
+                  <CalendarDays className="h-4 w-4 text-rose shrink-0" />
+                  <span>5 &amp; 6 November 2026</span>
+                  <span className="rounded-full bg-amber-100/90 px-2 py-0.5 text-[11px] font-bold text-amber-950">
+                    5 Nov: Sports
+                  </span>
+                  <span className="rounded-full bg-pink-100/90 px-2 py-0.5 text-[11px] font-bold text-rose-950">
+                    6 Nov: Cultural
+                  </span>
                 </div>
                 <div className="inline-flex items-center gap-2 rounded-2xl border border-ink/[0.08] bg-white px-3.5 py-2.5 text-sm font-medium text-ink/80 shadow-[0_3px_0_0_rgba(42,31,45,0.06)]">
                   <MapPin className="h-4 w-4 shrink-0 text-sunshine" />
@@ -219,11 +196,11 @@ export default function Home() {
                     <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-rose" />
                   </span>
                   <div>
-                    <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-rose">
-                      Live Countdown
+                    <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-rose">
+                      Countdown to Sports Day / Day 1
                     </p>
                     <p className="font-display text-lg font-extrabold tracking-tight text-ink sm:text-xl">
-                      29 October 2026
+                      5 November 2026
                     </p>
                   </div>
                 </div>
@@ -237,12 +214,21 @@ export default function Home() {
               {/* Ticking Countdown Timer */}
               <CountdownTimer targetDate={EVENT_DATE} className="mt-5" />
 
-              {/* Fest highlights bar below timer */}
-              <div className="mt-5 grid grid-cols-3 gap-2 text-center pt-2">
+              {/* Note for Cultural Events on Day 2 */}
+              <div className="mt-4 flex items-center justify-center gap-2 rounded-xl border border-pink-200/80 bg-blush/40 px-3 py-2 text-center text-xs font-semibold text-plum sm:text-sm">
+                <span className="text-rose">✦</span>
+                <span>
+                  Cultural Events take place on{" "}
+                  <strong className="text-rose font-bold">6 November 2026 (Day 2)</strong>
+                </span>
+                <span className="text-rose">✦</span>
+              </div>
+
+              {/* Fest highlights bar below timer — cash prize removed */}
+              <div className="mt-4 grid grid-cols-2 gap-2.5 text-center pt-1">
                 {[
                   { n: "10", l: "Competitions", tone: "bg-sunshine/15 border-amber-300/40" },
-                  { n: "1", l: "Grand Day", tone: "bg-blush/40 border-pink-200/60" },
-                  { n: "₹ Cash", l: "Prizes & Awards", tone: "bg-butter/45 border-amber-200/60" },
+                  { n: "2", l: "Festival Days", tone: "bg-blush/40 border-pink-200/60" },
                 ].map((stat) => (
                   <div key={stat.l} className={cn("rounded-2xl border p-2.5 sm:p-3", stat.tone)}>
                     <p className="font-display text-lg sm:text-xl font-extrabold leading-tight text-ink">{stat.n}</p>
@@ -358,9 +344,22 @@ export default function Home() {
                   <EventVisual name={event.name} category={event.category} className="h-full w-full" />
                 </div>
                 <div className="min-w-0">
-                  <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-rose">
-                    {event.category}
-                  </p>
+                  <div className="flex flex-wrap items-center gap-1.5">
+                    <p className="text-[10px] font-bold uppercase tracking-[0.14em] text-rose">
+                      {event.category}
+                    </p>
+                    <span className="text-[10px] text-muted-foreground/60">•</span>
+                    <span
+                      className={cn(
+                        "rounded-full px-2 py-0.5 text-[9.5px] font-bold uppercase tracking-wider",
+                        event.dayType === "sports"
+                          ? "bg-amber-100 text-amber-950 border border-amber-200"
+                          : "bg-pink-100 text-rose-950 border border-pink-200",
+                      )}
+                    >
+                      {event.dayType === "sports" ? "5 Nov · Sports" : "6 Nov · Cultural"}
+                    </span>
+                  </div>
                   <h3 className="truncate font-display text-base sm:text-lg font-bold text-ink">{event.name}</h3>
                   <p className="line-clamp-1 text-xs text-muted-foreground">{event.description}</p>
                 </div>

@@ -36,12 +36,19 @@ const categoryTone: Record<string, string> = {
 };
 
 export default function Events() {
+  const [activeDay, setActiveDay] = useState<"All" | "sports" | "cultural">("All");
   const [activeCategory, setActiveCategory] = useState<string>("All");
 
   const filtered = useMemo(() => {
-    if (activeCategory === "All") return events;
-    return events.filter((event) => event.category === activeCategory);
-  }, [activeCategory]);
+    let list = events;
+    if (activeDay !== "All") {
+      list = list.filter((event) => event.dayType === activeDay);
+    }
+    if (activeCategory !== "All") {
+      list = list.filter((event) => event.category === activeCategory);
+    }
+    return list;
+  }, [activeCategory, activeDay]);
 
   return (
     <PageShell>
@@ -49,7 +56,7 @@ export default function Events() {
         <SectionHeading
           eyebrow="Competitions"
           title="Festival Events"
-          subtitle="10 exciting categories to showcase your talent"
+          subtitle="5 November 2026 (Sports Day) & 6 November 2026 (Cultural Day)"
         />
 
         {/* Coordinators */}
@@ -115,7 +122,51 @@ export default function Events() {
         </motion.section>
 
         {/* Filters */}
-        <div className="sticky top-14 z-40 -mx-4 mb-6 bg-ivory/90 px-4 py-3 backdrop-blur-md sm:top-16 sm:mx-0 sm:rounded-2xl sm:border sm:border-ink/10 sm:bg-white/90 sm:px-3">
+        <div className="sticky top-14 z-40 -mx-4 mb-6 space-y-2.5 bg-ivory/90 px-4 py-3 backdrop-blur-md sm:top-16 sm:mx-0 sm:rounded-2xl sm:border sm:border-ink/10 sm:bg-white/90 sm:px-4">
+          {/* Day distinction tabs */}
+          <div className="flex flex-wrap items-center gap-2 border-b border-ink/5 pb-2.5">
+            <span className="text-xs font-bold uppercase tracking-wider text-muted-foreground mr-1">
+              Filter by Day:
+            </span>
+            <button
+              type="button"
+              onClick={() => setActiveDay("All")}
+              className={cn(
+                "rounded-full px-3 py-1.5 text-xs font-semibold transition",
+                activeDay === "All"
+                  ? "bg-ink text-white"
+                  : "bg-cream text-muted-foreground hover:text-ink",
+              )}
+            >
+              All Events (10)
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveDay("sports")}
+              className={cn(
+                "rounded-full px-3 py-1.5 text-xs font-semibold transition",
+                activeDay === "sports"
+                  ? "bg-amber-500 text-ink shadow-xs"
+                  : "bg-amber-100/70 text-amber-950 hover:bg-amber-200",
+              )}
+            >
+              Day 1: Sports Day (5 Nov)
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveDay("cultural")}
+              className={cn(
+                "rounded-full px-3 py-1.5 text-xs font-semibold transition",
+                activeDay === "cultural"
+                  ? "bg-rose text-white shadow-xs"
+                  : "bg-pink-100/70 text-rose hover:bg-pink-200",
+              )}
+            >
+              Day 2: Cultural Day (6 Nov)
+            </button>
+          </div>
+
+          {/* Categories */}
           <div className="flex gap-2 overflow-x-auto pb-1 [-ms-overflow-style:none] [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
             {eventCategories.map((category) => (
               <button
@@ -123,9 +174,9 @@ export default function Events() {
                 type="button"
                 onClick={() => setActiveCategory(category)}
                 className={cn(
-                  "shrink-0 rounded-full px-4 py-2 text-sm font-semibold transition",
+                  "shrink-0 rounded-full px-3.5 py-1.5 text-xs font-semibold transition",
                   activeCategory === category
-                    ? "bg-ink text-white"
+                    ? "bg-plum text-white"
                     : "bg-white text-muted-foreground ring-1 ring-ink/10 hover:text-ink",
                 )}
               >
@@ -198,16 +249,40 @@ function EventRow({ event, index: _index }: { event: FestivalEvent; index: numbe
               className="h-24 w-24 sm:h-28 sm:w-28 lg:h-36 lg:w-36 object-contain transition-transform duration-200 group-hover:scale-105"
             />
           </div>
-          <span className="inline-block rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-plum shadow-xs border border-ink/5 lg:hidden">
-            {event.category}
-          </span>
+          <div className="flex flex-col items-end gap-1.5 lg:hidden">
+            <span className="inline-block rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-plum shadow-xs border border-ink/5">
+              {event.category}
+            </span>
+            <span
+              className={cn(
+                "inline-block rounded-full px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider border",
+                event.dayType === "sports"
+                  ? "bg-amber-100 text-amber-950 border-amber-300"
+                  : "bg-pink-100 text-rose-950 border-pink-300",
+              )}
+            >
+              {event.dayType === "sports" ? "5 Nov · Sports" : "6 Nov · Cultural"}
+            </span>
+          </div>
         </div>
 
         {/* Content & Action Buttons */}
         <div className="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 flex-1">
-            <div className="hidden lg:inline-flex mb-2.5 rounded-full bg-ink/5 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-plum border border-ink/5">
-              {event.category}
+            <div className="hidden lg:flex items-center gap-2 mb-2.5">
+              <span className="rounded-full bg-ink/5 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-plum border border-ink/5">
+                {event.category}
+              </span>
+              <span
+                className={cn(
+                  "rounded-full px-2.5 py-1 text-[10px] font-bold uppercase tracking-wider border",
+                  event.dayType === "sports"
+                    ? "bg-amber-100 text-amber-950 border-amber-300"
+                    : "bg-pink-100 text-rose border-pink-200",
+                )}
+              >
+                {event.day} ({event.date})
+              </span>
             </div>
             <h3 className="font-display text-xl font-extrabold text-ink sm:text-2xl">{event.name}</h3>
             <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:text-base">{event.description}</p>
@@ -273,6 +348,18 @@ function EventRow({ event, index: _index }: { event: FestivalEvent; index: numbe
                     </div>
                     <span>{event.name}</span>
                   </DialogTitle>
+                  <div className="mt-1 flex flex-wrap gap-2">
+                    <span
+                      className={cn(
+                        "rounded-full px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider border",
+                        event.dayType === "sports"
+                          ? "bg-amber-100 text-amber-950 border-amber-300"
+                          : "bg-pink-100 text-rose border-pink-200",
+                      )}
+                    >
+                      {event.day} · {event.date}
+                    </span>
+                  </div>
                   <DialogDescription className="text-muted-foreground">
                     {event.description}
                   </DialogDescription>

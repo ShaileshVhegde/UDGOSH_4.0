@@ -168,16 +168,14 @@ function DroneIllustration({ idPrefix }: { idPrefix: string }) {
  */
 function VerticalPennant({
   stage,
-  sparkleActive,
   idPrefix,
   isMobile,
 }: {
   stage: Stage;
-  sparkleActive?: boolean;
   idPrefix: string;
   isMobile: boolean;
 }) {
-  const fullFabricHeight = isMobile ? 86 : 102;
+  const fullFabricHeight = 104;
 
   return (
     <div className="relative flex flex-col items-center justify-start select-none w-full h-full drop-shadow-[0_14px_28px_rgba(242,58,138,0.45)]">
@@ -404,20 +402,6 @@ function VerticalPennant({
         </svg>
       </motion.div>
 
-      {/* Sparkle burst particles on unroll complete */}
-      {sparkleActive && (
-        <>
-          <span className="pointer-events-none absolute -top-3 left-1 animate-ping text-[12px] text-sunshine">
-            ✨
-          </span>
-          <span className="pointer-events-none absolute -top-3 right-1 animate-ping text-[12px] text-sunshine [animation-delay:150ms]">
-            ✨
-          </span>
-          <span className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 animate-ping text-[12px] text-sunshine [animation-delay:300ms]">
-            ✨
-          </span>
-        </>
-      )}
     </div>
   );
 }
@@ -435,7 +419,6 @@ export default function DroneBannerAnimation({
 
   // Strict sequential coordinated stage controller
   const [stage, setStage] = useState<Stage>("approach");
-  const [sparkleBurst, setSparkleBurst] = useState(false);
   const [coords, setCoords] = useState<FlightCoords>({
     startX: 850,
     startY: -320,
@@ -498,24 +481,13 @@ export default function DroneBannerAnimation({
     // Notify parent about display stage (fireworks on/off)
     onDisplayChangeRef.current?.(stage === "display");
 
-    if (stage === "unroll") {
-      const sparkleTimer = window.setTimeout(() => setSparkleBurst(true), 700);
-      const stopSparkleTimer = window.setTimeout(() => setSparkleBurst(false), 1600);
-      const mainTimer = window.setTimeout(() => setStage(nextStages[stage]), durations[stage]);
-      return () => {
-        window.clearTimeout(sparkleTimer);
-        window.clearTimeout(stopSparkleTimer);
-        window.clearTimeout(mainTimer);
-      };
-    }
-
     const timer = window.setTimeout(() => setStage(nextStages[stage]), durations[stage]);
     return () => window.clearTimeout(timer);
   }, [stage]);
 
-  const droneHoverY = coords.isMobile ? -42 : -48;
-  const droneWidth = coords.isMobile ? 72 : 84;
-  const droneHeight = coords.isMobile ? 40 : 48;
+  const droneHoverY = coords.isMobile ? -32 : -38;
+  const droneWidth = coords.isMobile ? 62 : 78;
+  const droneHeight = coords.isMobile ? 35 : 44;
 
   // Single unified rig animation variants
   const rigVariants: Variants = {
@@ -584,11 +556,11 @@ export default function DroneBannerAnimation({
   return (
     <span
       ref={containerRef}
-      className="relative inline-block align-middle ml-3.5 sm:ml-3 select-none"
+      className="relative inline-block align-middle ml-2 sm:ml-3 select-none"
       style={{
         verticalAlign: "middle",
-        width: coords.isMobile ? 74 : 78,
-        height: coords.isMobile ? 96 : 114,
+        width: coords.isMobile ? 64 : 76,
+        height: coords.isMobile ? 104 : 110,
       }}
     >
       {/* 
@@ -619,8 +591,8 @@ export default function DroneBannerAnimation({
         {/* 
           2. Suspension Cables connecting drone winch to pennant top rings:
           - Drone winch center is at left: 50%, top: droneHoverY + 32px
-          - Pennant left ring is at (50% - 17px), top: 4px
-          - Pennant right ring is at (50% + 17px), top: 4px
+          - Pennant left ring is at (50% - 15px), top: 4px
+          - Pennant right ring is at (50% + 15px), top: 4px
         */}
         <svg
           className="absolute inset-0 pointer-events-none overflow-visible"
@@ -637,24 +609,24 @@ export default function DroneBannerAnimation({
 
           {/* Left suspension cable */}
           <line
-            x1="calc(50% - 7px)"
+            x1="calc(50% - 6px)"
             y1={droneHoverY + (droneHeight * 0.72)}
-            x2="calc(50% - 17px)"
+            x2="calc(50% - 15px)"
             y2="4"
             stroke="#F5C518"
-            strokeWidth="1.8"
+            strokeWidth="1.6"
             strokeDasharray="3 1.5"
             filter={`url(#${idPrefix}-cableGlow)`}
           />
 
           {/* Right suspension cable */}
           <line
-            x1="calc(50% + 7px)"
+            x1="calc(50% + 6px)"
             y1={droneHoverY + (droneHeight * 0.72)}
-            x2="calc(50% + 17px)"
+            x2="calc(50% + 15px)"
             y2="4"
             stroke="#F5C518"
-            strokeWidth="1.8"
+            strokeWidth="1.6"
             strokeDasharray="3 1.5"
             filter={`url(#${idPrefix}-cableGlow)`}
           />
@@ -664,7 +636,6 @@ export default function DroneBannerAnimation({
         <span className="relative z-10 block w-full h-full">
           <VerticalPennant
             stage={stage}
-            sparkleActive={sparkleBurst}
             idPrefix={idPrefix}
             isMobile={coords.isMobile}
           />

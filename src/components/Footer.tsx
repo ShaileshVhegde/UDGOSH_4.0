@@ -87,7 +87,7 @@ export default function Footer() {
         </div>
 
         <div className="mt-10 border-t border-white/15 pt-8 text-center text-sm text-white/60">
-          <p>&copy; 2025 KLE Society&apos;s BCA College Dharwad. All rights reserved.</p>
+          <p>&copy; 2026 KLE Society&apos;s BCA College Dharwad. All rights reserved.</p>
           <p className="mt-4 flex flex-wrap items-center justify-center gap-3">
             <span>Designed &amp; Developed by</span>
             <span className="font-semibold text-white">ಶೈಲೇಶ್ ಹೆಗಡೆ</span>

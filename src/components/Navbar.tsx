@@ -48,10 +48,10 @@ export default function Navbar() {
     <>
       {/* College branding strip — warm ivory surface, balanced responsive alignment */}
       <header className="border-b border-ink/[0.08] bg-[#FAF5EB]/95 backdrop-blur-sm">
-        <div className="fest-container py-2.5 sm:py-3.5 lg:py-4">
-          <div className="flex items-center justify-between gap-2.5 sm:gap-6 lg:gap-8">
+        <div className="fest-container py-1.5 sm:py-2 lg:py-2.5">
+          <div className="flex items-center justify-between gap-2 sm:gap-5 lg:gap-7">
             {/* Left institutional logo (KLE Society) */}
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center sm:h-16 sm:w-16 md:h-18 md:w-18 lg:h-20 lg:w-20">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center sm:h-12 sm:w-12 md:h-14 md:w-14 lg:h-16 lg:w-16">
               <img
                 src={INSTITUTION_LOGO}
                 alt="KLE Society Institutional Logo"
@@ -60,14 +60,14 @@ export default function Navbar() {
             </div>
 
             {/* Center college heading with controlled width & prominent balanced typography */}
-            <div className="min-w-0 max-w-3xl flex-1 px-1 sm:px-3 text-center">
-              <p className="text-[10px] font-bold uppercase tracking-[0.24em] text-plum/80 sm:text-xs md:text-sm">
+            <div className="min-w-0 max-w-3xl flex-1 px-1 sm:px-2 text-center">
+              <p className="text-[9.5px] font-bold uppercase tracking-[0.22em] text-plum/80 sm:text-xs">
                 KLE SOCIETY&apos;S
               </p>
-              <h1 className="font-display text-xs min-[380px]:text-sm sm:text-xl md:text-2xl lg:text-[1.85rem] font-extrabold leading-tight tracking-[-0.015em] text-[#1B1120] text-balance">
+              <h1 className="font-display text-[11px] min-[380px]:text-xs sm:text-lg md:text-xl lg:text-[1.55rem] font-extrabold leading-tight tracking-[-0.015em] text-[#1B1120] text-balance">
                 COLLEGE OF COMPUTER APPLICATION
               </h1>
-              <div className="mt-1 flex items-center justify-center gap-1.5 text-[9.5px] font-bold tracking-wider text-rose sm:text-xs md:text-sm">
+              <div className="mt-0.5 flex items-center justify-center gap-1.5 text-[9px] font-bold tracking-wider text-rose sm:text-xs">
                 <span className="hidden h-1 w-1 rounded-full bg-rose sm:inline-block" />
                 <span>RLS COLLEGE, CORPORATION CIRCLE, DHARWAD</span>
                 <span className="hidden h-1 w-1 rounded-full bg-rose sm:inline-block" />
@@ -75,7 +75,7 @@ export default function Navbar() {
             </div>
 
             {/* Right KLE BCA Dharwad logo — slightly larger for recognition */}
-            <div className="flex h-12 w-12 shrink-0 items-center justify-center sm:h-18 sm:w-18 md:h-20 md:w-20 lg:h-[5.25rem] lg:w-[5.25rem]">
+            <div className="flex h-11 w-11 shrink-0 items-center justify-center sm:h-13 sm:w-13 md:h-15 md:w-15 lg:h-[4.25rem] lg:w-[4.25rem]">
               <img
                 src={BCA_COLLEGE_LOGO}
                 alt="KLE BCA Dharwad Logo"
@@ -96,12 +96,12 @@ export default function Navbar() {
         )}
       >
         <div className="fest-container">
-          <div className="flex h-14 items-center justify-between sm:h-16">
+          <div className="flex h-12 items-center justify-between sm:h-13 lg:h-14">
             <Link to="/" className="group flex items-center gap-2">
-              <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-sunshine font-display text-xs font-extrabold text-ink shadow-[0_3px_0_0_#e0a800] sm:h-9 sm:w-9 sm:text-sm">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sunshine font-display text-xs font-extrabold text-ink shadow-[0_2.5px_0_0_#e0a800] sm:h-8 sm:w-8 sm:text-xs">
                 4.0
               </span>
-              <span className="font-display text-lg font-extrabold tracking-tight text-ink sm:text-xl">
+              <span className="font-display text-base font-extrabold tracking-tight text-ink sm:text-lg lg:text-xl">
                 UDGOSH
               </span>
             </Link>

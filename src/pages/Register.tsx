@@ -64,7 +64,7 @@ export default function Register() {
         <SectionHeading
           eyebrow="Optional form"
           title="Event Registration"
-          subtitle="Fill in your details to register for the fest"
+          subtitle="Register for Sports Day (5 Nov 2026) & Cultural Day (6 Nov 2026)"
         />
 
         <motion.div
@@ -138,9 +138,9 @@ export default function Register() {
                   <SelectValue placeholder="Choose an event" />
                 </SelectTrigger>
                 <SelectContent className="border-border bg-white">
-                  {events.map((event) => (
-                    <SelectItem key={event} value={event} className="text-ink">
-                      {event}
+                  {festivalEvents.map((event) => (
+                    <SelectItem key={event.name} value={event.name} className="text-ink">
+                      {event.name} — {event.date} ({event.dayType === "sports" ? "Sports Day" : "Cultural Day"})
                     </SelectItem>
                   ))}
                 </SelectContent>
