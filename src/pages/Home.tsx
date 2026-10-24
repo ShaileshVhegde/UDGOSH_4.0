@@ -15,7 +15,7 @@ const EVENT_DATE = new Date("2026-10-29T09:00:00");
 
 const highlights = [
   {
-    title: "18 Exciting Events",
+    title: "10 Exciting Events",
     description: "From singing to gaming, showcase your talent in diverse categories",
     mark: "01",
     tone: "bg-gradient-to-br from-[#FFF4C2] to-[#F5C518]/25 border-amber-300/50",
@@ -240,7 +240,7 @@ export default function Home() {
               {/* Fest highlights bar below timer */}
               <div className="mt-5 grid grid-cols-3 gap-2 text-center pt-2">
                 {[
-                  { n: "18", l: "Competitions", tone: "bg-sunshine/15 border-amber-300/40" },
+                  { n: "10", l: "Competitions", tone: "bg-sunshine/15 border-amber-300/40" },
                   { n: "1", l: "Grand Day", tone: "bg-blush/40 border-pink-200/60" },
                   { n: "₹ Cash", l: "Prizes & Awards", tone: "bg-butter/45 border-amber-200/60" },
                 ].map((stat) => (
@@ -340,7 +340,7 @@ export default function Home() {
               </h2>
             </div>
             <FestButton to="/events" variant="secondary">
-              Explore all 18 events <ArrowRight className="h-4 w-4" />
+              Explore all 10 events <ArrowRight className="h-4 w-4" />
             </FestButton>
           </div>
 

@@ -23,15 +23,16 @@ import { ExternalLink, Info, MessageCircle, Phone } from "lucide-react";
 import { useMemo, useState } from "react";
 
 const categoryTone: Record<string, string> = {
-  Music: "bg-gradient-to-br from-[#FFF4C2] to-[#F5C518]/30",
-  Dance: "bg-gradient-to-br from-[#FFF0F7] to-[#FFD6E8]/70",
-  Fashion: "bg-gradient-to-br from-[#FFF0F7] to-[#FF8A65]/25",
-  Art: "bg-gradient-to-br from-[#FFF8E7] to-[#FFE8A3]/50",
-  Traditional: "bg-gradient-to-br from-[#FFF5DC] to-[#F23A8A]/15",
-  Culinary: "bg-gradient-to-br from-[#FFF8E7] to-[#F5C518]/35",
-  Digital: "bg-gradient-to-br from-[#FFF0F7] to-[#FF8A65]/20",
-  Gaming: "bg-gradient-to-br from-[#FFF3ED] to-[#FFD6E8]/40",
-  "General Knowledge": "bg-gradient-to-br from-[#FFF8E7] to-[#FFE8A3]/60",
+  Music: "bg-gradient-to-br from-[#FFF3BE] via-[#FFEAA0] to-[#F5C518]/30",
+  Dance: "bg-gradient-to-br from-[#FFE8F3] via-[#FFD6E8] to-[#F23A8A]/20",
+  Fashion: "bg-gradient-to-br from-[#FFF0F4] via-[#FFE3D6] to-[#FF8A65]/30",
+  Art: "bg-gradient-to-br from-[#FFF6DC] via-[#FFEAA3] to-[#F5C518]/30",
+  Traditional: "bg-gradient-to-br from-[#FFF4E4] via-[#FFE2D1] to-[#F23A8A]/20",
+  Culinary: "bg-gradient-to-br from-[#FFF6E0] via-[#FFE6B0] to-[#F5C518]/35",
+  Digital: "bg-gradient-to-br from-[#FFF0F5] via-[#FFE6E8] to-[#FF8A65]/25",
+  Gaming: "bg-gradient-to-br from-[#FFF0E8] via-[#FFDFD6] to-[#F23A8A]/20",
+  "General Knowledge": "bg-gradient-to-br from-[#FFF6DC] via-[#FFE8A3] to-[#F5C518]/35",
+  Sports: "bg-gradient-to-br from-[#FFF3C4] via-[#FFE5B4] to-[#FF8A65]/30",
 };
 
 export default function Events() {
@@ -48,7 +49,7 @@ export default function Events() {
         <SectionHeading
           eyebrow="Competitions"
           title="Festival Events"
-          subtitle="18 exciting categories to showcase your talent"
+          subtitle="10 exciting categories to showcase your talent"
         />
 
         {/* Coordinators */}
@@ -66,7 +67,15 @@ export default function Events() {
                 Event Coordinators Details
               </h2>
             </div>
-            <div className="grid flex-1 gap-4 sm:grid-cols-2">
+            <div className="grid flex-1 gap-4 sm:grid-cols-3">
+              <div className="rounded-2xl bg-cream p-4">
+                <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
+                  Coordinator
+                </p>
+                <p className="mt-2 font-semibold text-ink">
+                  {globalCoordinators.coordinator.name}
+                </p>
+              </div>
               <div className="rounded-2xl bg-cream p-4">
                 <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
                   Event Coordinator
@@ -84,7 +93,7 @@ export default function Events() {
               </div>
               <div className="rounded-2xl bg-blush/50 p-4">
                 <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  Student Coordinator
+                  Student Event Secretaries
                 </p>
                 <ul className="mt-2 space-y-2">
                   {globalCoordinators.studentCoordinators.map((c) => (
@@ -127,7 +136,7 @@ export default function Events() {
         </div>
 
         {/* Numbered editorial event list */}
-        <div className="space-y-4">
+        <div className="space-y-5">
           {filtered.map((event, index) => (
             <EventRow key={event.name} event={event} index={index} />
           ))}
@@ -159,8 +168,10 @@ export default function Events() {
   );
 }
 
-function EventRow({ event, index }: { event: FestivalEvent; index: number }) {
-  const number = String(index + 1).padStart(2, "0");
+function EventRow({ event, index: _index }: { event: FestivalEvent; index: number }) {
+
+  const secondaryBtnStyle =
+    "inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-[#DEC19D] bg-gradient-to-b from-[#FFFDF8] to-[#FFF5E6] px-4 py-2.5 text-sm font-bold text-ink shadow-[0_3px_0_0_#DEC19D] transition-all duration-200 hover:-translate-y-0.5 hover:border-[#CCA87E] hover:bg-[#FFF0DA] hover:shadow-[0_5px_0_0_#CCA87E] active:translate-y-0.5 active:shadow-[0_1px_0_0_#CCA87E] select-none";
 
   return (
     <motion.article
@@ -169,30 +180,25 @@ function EventRow({ event, index }: { event: FestivalEvent; index: number }) {
       viewport={{ once: true, margin: "-20px" }}
       transition={{ duration: 0.35 }}
       className={cn(
-        "overflow-hidden rounded-[1.75rem] border border-ink/10 bg-white shadow-sm transition hover:shadow-md",
-        index % 2 === 1 && "lg:bg-[#FFFCF8]",
+        "group overflow-hidden rounded-[1.75rem] border border-[#D9BEA7] bg-gradient-to-br from-[#FFFDF9] via-[#FFF6EB] to-[#FFEDE0] shadow-[0_8px_24px_-4px_rgba(61,36,56,0.08),0_2px_8px_rgba(61,36,56,0.04)] transition-all duration-200 hover:-translate-y-0.5 hover:border-rose/40 hover:shadow-[0_16px_36px_-6px_rgba(61,36,56,0.14),0_6px_16px_rgba(61,36,56,0.06)]",
       )}
     >
-      <div className="grid gap-0 lg:grid-cols-[160px_1fr]">
+      <div className="grid gap-0 lg:grid-cols-[180px_1fr]">
         {/* Event Visual & Badge Column */}
         <div
           className={cn(
-            "flex items-center justify-between gap-3 border-b border-ink/5 p-4 sm:p-5 lg:flex-col lg:justify-center lg:border-b-0 lg:border-r lg:p-6",
+            "flex items-center justify-between gap-4 border-b border-[#D9BEA7]/80 p-4 sm:p-5 lg:flex-col lg:justify-center lg:border-b-0 lg:border-r lg:p-0",
             categoryTone[event.category] ?? "bg-butter/40",
           )}
         >
-          <div className="flex items-center gap-3 lg:flex-col lg:gap-2">
-            <span
-              className="font-display text-2xl font-extrabold tracking-tight text-ink/40 sm:text-3xl"
-              style={{ fontVariantNumeric: "tabular-nums" }}
-            >
-              #{number}
-            </span>
-            <div className="flex h-14 w-14 sm:h-16 sm:w-16 items-center justify-center rounded-2xl bg-white/90 p-2 shadow-[0_4px_12px_rgba(42,31,45,0.06)] backdrop-blur-xs">
-              <EventVisual name={event.name} category={event.category} className="h-full w-full object-contain" />
-            </div>
+          <div className="flex items-center gap-3.5 lg:flex-col lg:gap-0">
+            <EventVisual
+              name={event.name}
+              category={event.category}
+              className="h-24 w-24 sm:h-28 sm:w-28 lg:h-36 lg:w-36 object-contain transition-transform duration-200 group-hover:scale-105"
+            />
           </div>
-          <span className="inline-block rounded-full bg-white/80 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-plum shadow-xs lg:hidden">
+          <span className="inline-block rounded-full bg-white/90 px-3 py-1 text-[11px] font-bold uppercase tracking-wider text-plum shadow-xs border border-ink/5 lg:hidden">
             {event.category}
           </span>
         </div>
@@ -200,48 +206,63 @@ function EventRow({ event, index }: { event: FestivalEvent; index: number }) {
         {/* Content & Action Buttons */}
         <div className="flex flex-col gap-5 p-5 sm:p-6 lg:flex-row lg:items-center lg:justify-between">
           <div className="min-w-0 flex-1">
-            <div className="hidden lg:inline-flex mb-2 rounded-full bg-ink/5 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-plum">
+            <div className="hidden lg:inline-flex mb-2.5 rounded-full bg-ink/5 px-2.5 py-1 text-[10px] font-bold uppercase tracking-[0.14em] text-plum border border-ink/5">
               {event.category}
             </div>
             <h3 className="font-display text-xl font-extrabold text-ink sm:text-2xl">{event.name}</h3>
-            <p className="mt-1 text-sm leading-relaxed text-muted-foreground sm:text-base">{event.description}</p>
-            <div className="mt-3 flex flex-wrap items-center gap-2 text-xs text-plum/70">
+            <p className="mt-1.5 text-sm leading-relaxed text-muted-foreground sm:text-base">{event.description}</p>
+            <div className="mt-3.5 flex flex-wrap items-center gap-2 text-xs text-plum/75">
               <span className="font-semibold text-ink">Incharge:</span>
               <span>{event.coordinator}</span>
-              <span className="text-ink/30">•</span>
-              <span className="font-semibold text-ink">Student:</span>
-              <span>{event.S_coordinator}</span>
+              {event.S_coordinator && (
+                <>
+                  <span className="text-ink/30">•</span>
+                  <span className="font-semibold text-ink">Student:</span>
+                  <span>{event.S_coordinator}</span>
+                </>
+              )}
             </div>
           </div>
 
           <div className="flex w-full flex-col gap-2.5 sm:max-w-xs lg:w-56">
-            <FestButton
-              href={event.formLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="pink"
-              className="w-full !py-2.5 text-sm"
-            >
-              Register <ExternalLink className="h-4 w-4" />
-            </FestButton>
-            <FestButton
-              href={event.whatsappLink}
-              target="_blank"
-              rel="noopener noreferrer"
-              variant="secondary"
-              className="w-full !py-2.5 text-sm"
-            >
-              <MessageCircle className="h-4 w-4" />
-              Join WhatsApp Group
-            </FestButton>
+            {event.formLink ? (
+              <FestButton
+                href={event.formLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                variant="pink"
+                className="w-full !py-2.5 text-sm font-bold shadow-[0_4px_0_0_#b51a5e] hover:shadow-[0_6px_0_0_#b51a5e]"
+              >
+                Register <ExternalLink className="h-4 w-4" />
+              </FestButton>
+            ) : (
+              <FestButton
+                to="/register"
+                variant="pink"
+                className="w-full !py-2.5 text-sm font-bold shadow-[0_4px_0_0_#b51a5e] hover:shadow-[0_6px_0_0_#b51a5e]"
+              >
+                Register <ExternalLink className="h-4 w-4" />
+              </FestButton>
+            )}
+            {event.whatsappLink ? (
+              <a
+                href={event.whatsappLink}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={secondaryBtnStyle}
+              >
+                <MessageCircle className="h-4 w-4 text-plum shrink-0" />
+                <span>Join WhatsApp Group</span>
+              </a>
+            ) : null}
             <Dialog>
               <DialogTrigger asChild>
                 <button
                   type="button"
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-2xl border border-ink/15 bg-white px-4 py-2.5 text-sm font-bold text-ink transition hover:border-rose hover:bg-blush/30 active:translate-y-0.5"
+                  className={secondaryBtnStyle}
                 >
-                  <Info className="h-4 w-4" />
-                  Rules & Regulations
+                  <Info className="h-4 w-4 text-plum shrink-0" />
+                  <span>Rules & Regulations</span>
                 </button>
               </DialogTrigger>
               <DialogContent className="max-h-[85vh] max-w-2xl overflow-y-auto border-border bg-ivory text-ink">
@@ -263,16 +284,26 @@ function EventRow({ event, index }: { event: FestivalEvent; index: number }) {
                       <p className="mb-2">
                         <span className="font-semibold">Event Incharge:</span> {event.coordinator}
                       </p>
-                      <p className="mb-3">
-                        <span className="font-semibold">Contact:</span> {event.contactNumber}
-                      </p>
-                      <p className="mb-2">
-                        <span className="font-semibold">Student Coordinator:</span>{" "}
-                        {event.S_coordinator}
-                      </p>
-                      <p>
-                        <span className="font-semibold">Contact:</span> {event.S_contactNumber}
-                      </p>
+                      {event.contactNumber && (
+                        <p className={event.S_coordinator ? "mb-3" : ""}>
+                          <span className="font-semibold">Contact:</span>{" "}
+                          <span className="text-rose font-medium">{event.contactNumber}</span>
+                        </p>
+                      )}
+                      {event.S_coordinator && (
+                        <>
+                          <p className="mb-2">
+                            <span className="font-semibold">Student Coordinator:</span>{" "}
+                            {event.S_coordinator}
+                          </p>
+                          {event.S_contactNumber && (
+                            <p>
+                              <span className="font-semibold">Contact:</span>{" "}
+                              <span className="text-rose font-medium">{event.S_contactNumber}</span>
+                            </p>
+                          )}
+                        </>
+                      )}
                     </div>
                   </div>
                   <div>

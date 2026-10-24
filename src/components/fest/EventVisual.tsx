@@ -8,7 +8,9 @@ interface EventVisualProps {
 
 export default function EventVisual({ name, category, className = "w-12 h-12" }: EventVisualProps) {
   switch (name) {
+    case "Solo singing":
     case "Solo Singing":
+    case "Singing":
       return (
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-label="Solo Singing Visual">
           <circle cx="32" cy="32" r="28" fill="#FFF8E7" />
@@ -28,6 +30,45 @@ export default function EventVisual({ name, category, className = "w-12 h-12" }:
           <path d="M22 52H42" stroke="#3D2438" strokeWidth="3" strokeLinecap="round" />
           {/* Sparkle */}
           <path d="M16 18L17.5 22L21 23.5L17.5 25L16 29L14.5 25L11 23.5L14.5 22L16 18Z" fill="#F5C518" />
+        </svg>
+      );
+
+    case "Cricket":
+      return (
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-label="Cricket Visual">
+          <circle cx="32" cy="32" r="28" fill="#FFF4C2" />
+          {/* Wickets / Stumps */}
+          <line x1="38" y1="22" x2="38" y2="44" stroke="#3D2438" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="43" y1="22" x2="43" y2="44" stroke="#3D2438" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="48" y1="22" x2="48" y2="44" stroke="#3D2438" strokeWidth="2.5" strokeLinecap="round" />
+          {/* Bails */}
+          <line x1="36" y1="22" x2="50" y2="22" stroke="#3D2438" strokeWidth="2.5" strokeLinecap="round" />
+          {/* Bat leaning */}
+          <path d="M22 14L25 17L19 44L14 43L22 14Z" fill="#F5C518" stroke="#3D2438" strokeWidth="2" strokeLinejoin="round" />
+          <path d="M22 14L25 17L27 15L24 12L22 14Z" fill="#F23A8A" stroke="#3D2438" strokeWidth="1.5" />
+          {/* Cricket Ball */}
+          <circle cx="28" cy="38" r="6" fill="#F23A8A" stroke="#3D2438" strokeWidth="1.5" />
+          <path d="M24 38C26 35 30 35 32 38" stroke="#FFFFFF" strokeWidth="1.2" strokeLinecap="round" />
+        </svg>
+      );
+
+    case "Throwball":
+    case "ThrowBall":
+      return (
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-label="Throwball Visual">
+          <circle cx="32" cy="32" r="28" fill="#FFF0F7" />
+          {/* Net */}
+          <line x1="12" y1="36" x2="52" y2="36" stroke="#3D2438" strokeWidth="2.5" strokeLinecap="round" />
+          <line x1="18" y1="36" x2="18" y2="48" stroke="#3D2438" strokeWidth="1.5" strokeDasharray="2 2" />
+          <line x1="26" y1="36" x2="26" y2="48" stroke="#3D2438" strokeWidth="1.5" strokeDasharray="2 2" />
+          <line x1="34" y1="36" x2="34" y2="48" stroke="#3D2438" strokeWidth="1.5" strokeDasharray="2 2" />
+          <line x1="42" y1="36" x2="42" y2="48" stroke="#3D2438" strokeWidth="1.5" strokeDasharray="2 2" />
+          {/* Ball over net */}
+          <circle cx="32" cy="22" r="9" fill="#F5C518" stroke="#3D2438" strokeWidth="2" />
+          <path d="M25 18C28 20 34 20 37 17" stroke="#F23A8A" strokeWidth="2" strokeLinecap="round" />
+          <path d="M25 26C28 24 34 24 37 27" stroke="#F23A8A" strokeWidth="2" strokeLinecap="round" />
+          {/* Motion arcs */}
+          <path d="M18 26C20 18 24 14 30 14" stroke="#F23A8A" strokeWidth="2" strokeLinecap="round" strokeDasharray="2 3" />
         </svg>
       );
 
@@ -168,6 +209,7 @@ export default function EventVisual({ name, category, className = "w-12 h-12" }:
         </svg>
       );
 
+    case "Mehandi":
     case "Mehendi":
       return (
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-label="Mehendi Visual">
@@ -221,9 +263,11 @@ export default function EventVisual({ name, category, className = "w-12 h-12" }:
         </svg>
       );
 
+    case "Paper Dress":
+    case "Newspaper Dress":
     case "News Paper Dress":
       return (
-        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-label="News Paper Dress Visual">
+        <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-label="Paper Dress Visual">
           <circle cx="32" cy="32" r="28" fill="#FFF0F7" />
           {/* Origami folded paper dress */}
           <path d="M26 18L32 14L38 18L35 28L46 48H18L29 28L26 18Z" fill="#FFFFFF" stroke="#3D2438" strokeWidth="2" strokeLinejoin="round" />
@@ -275,6 +319,7 @@ export default function EventVisual({ name, category, className = "w-12 h-12" }:
         </svg>
       );
 
+    case "Mob Gaming":
     case "Mobile Gaming":
       return (
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-label="Mobile Gaming Visual">
@@ -293,7 +338,9 @@ export default function EventVisual({ name, category, className = "w-12 h-12" }:
         </svg>
       );
 
+    case "Reel Making":
     case "Reels Making":
+    case "Reels making":
       return (
         <svg viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" className={className} aria-label="Reels Making Visual">
           <circle cx="32" cy="32" r="28" fill="#FFF5DC" />

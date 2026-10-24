@@ -8,6 +8,7 @@ const contacts = [
     title: "Address",
     icon: MapPin,
     tone: "bg-sunshine/70",
+    href: "https://maps.app.goo.gl/EhhCSR8uzLr9j8XX7",
     content: (
       <p>
         KLE Society&apos;s College of Computer Application
@@ -22,36 +23,22 @@ const contacts = [
     title: "Email",
     icon: Mail,
     tone: "bg-blush",
-    content: (
-      <a href="mailto:klebcadwd@gmail.com" className="break-all hover:text-rose">
-        klebcadwd@gmail.com
-      </a>
-    ),
+    href: "mailto:klebcadwd@gmail.com",
+    content: <span className="break-all">klebcadwd@gmail.com</span>,
   },
   {
     title: "Phone",
     icon: Phone,
     tone: "bg-butter",
-    content: (
-      <a href="tel:+919591909429" className="hover:text-rose">
-        +91 9591909429
-      </a>
-    ),
+    href: "tel:+919591909429",
+    content: <span>+91 9591909429</span>,
   },
   {
     title: "Instagram",
     icon: Instagram,
     tone: "bg-coral/30",
-    content: (
-      <a
-        href="https://www.instagram.com/dwdklebca?igsh=d2NpeTZrOW02aGZh"
-        target="_blank"
-        rel="noopener noreferrer"
-        className="hover:text-rose"
-      >
-        @dwdklebca
-      </a>
-    ),
+    href: "https://www.instagram.com/dwdklebca?igsh=d2NpeTZrOW02aGZh",
+    content: <span>@dwdklebca</span>,
   },
 ];
 
@@ -69,27 +56,30 @@ export default function Contact() {
           <div className="space-y-3">
             {contacts.map((item, index) => {
               const Icon = item.icon;
+              const isExternal = item.href.startsWith("http");
               return (
-                <motion.div
+                <motion.a
                   key={item.title}
+                  href={item.href}
+                  {...(isExternal ? { target: "_blank", rel: "noopener noreferrer" } : {})}
                   initial={{ opacity: 0, y: 14 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: index * 0.05 }}
-                  className="flex gap-4 rounded-[1.5rem] border border-ink/10 bg-white p-4 sm:p-5"
+                  className="group flex gap-4 rounded-[1.5rem] border border-ink/10 bg-white p-4 sm:p-5 transition-all duration-200 hover:-translate-y-0.5 hover:border-rose/30 hover:shadow-[0_8px_24px_rgba(61,36,56,0.10)] cursor-pointer"
                 >
                   <div
-                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${item.tone}`}
+                    className={`flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl ${item.tone} transition-transform duration-200 group-hover:scale-110`}
                   >
                     <Icon className="h-5 w-5 text-ink" />
                   </div>
                   <div>
-                    <h3 className="font-display text-lg font-bold text-ink">{item.title}</h3>
+                    <h3 className="font-display text-lg font-bold text-ink group-hover:text-rose transition-colors duration-200">{item.title}</h3>
                     <div className="mt-1 text-sm text-muted-foreground sm:text-base">
                       {item.content}
                     </div>
                   </div>
-                </motion.div>
+                </motion.a>
               );
             })}
           </div>
