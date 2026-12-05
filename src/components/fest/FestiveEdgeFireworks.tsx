@@ -202,12 +202,15 @@ function FireworkBurst({
  * - Disappears completely when retracting
  * - Respects prefers-reduced-motion
  */
-export default function FestiveEdgeFireworks({ active }: FestiveEdgeFireworksProps) {
+export default React.memo(function FestiveEdgeFireworks({ active }: FestiveEdgeFireworksProps) {
   return (
     <div
       aria-hidden="true"
-      className={`pointer-events-none absolute inset-0 z-0 overflow-hidden transition-opacity duration-300 select-none ${active ? "opacity-100" : "opacity-0"
-        }`}
+      className={`pointer-events-none absolute inset-0 z-0 overflow-hidden transition-opacity duration-300 select-none ${
+        active
+          ? "opacity-100"
+          : "opacity-0 [&_.fest-firework]:[animation-play-state:paused] [&_.fest-sparkle]:[animation-play-state:paused]"
+      }`}
       style={{
         visibility: active ? "visible" : "hidden",
       }}
@@ -227,4 +230,4 @@ export default function FestiveEdgeFireworks({ active }: FestiveEdgeFireworksPro
       </div>
     </div>
   );
-}
+});

@@ -1,7 +1,8 @@
 import { Instagram, Linkedin, Mail, MapPin, Phone } from "lucide-react";
+import { memo } from "react";
 import { Link } from "react-router";
 
-export default function Footer() {
+export default memo(function Footer() {
   return (
     <footer className="relative mt-16 overflow-hidden border-t border-border bg-plum text-white sm:mt-24">
       <div className="pointer-events-none absolute -left-16 top-0 h-48 w-48 rounded-full bg-sunshine/20 blur-3xl" />
@@ -132,4 +133,4 @@ export default function Footer() {
       </div>
     </footer>
   );
-}
+});

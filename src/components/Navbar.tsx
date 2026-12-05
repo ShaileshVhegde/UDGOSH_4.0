@@ -2,7 +2,7 @@ import { FestButton } from "@/components/fest/FestButton";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 
 const INSTITUTION_LOGO = "/kle%20left%20image.png";
@@ -17,13 +17,16 @@ const navLinks = [
   { name: "Contact", path: "/contact" },
 ];
 
-export default function Navbar() {
+export default memo(function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const location = useLocation();
 
   useEffect(() => {
-    const onScroll = () => setScrolled(window.scrollY > 12);
+    const onScroll = () => {
+      const next = window.scrollY > 12;
+      setScrolled((prev) => (prev === next ? prev : next));
+    };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
@@ -53,6 +56,10 @@ export default function Navbar() {
               <img
                 src={INSTITUTION_LOGO}
                 alt="KLE Society Institutional Logo"
+                width={270}
+                height={148}
+                decoding="async"
+                fetchPriority="high"
                 className="h-full w-auto object-contain"
               />
             </div>
@@ -77,6 +84,10 @@ export default function Navbar() {
               <img
                 src={BCA_COLLEGE_LOGO}
                 alt="KLE BCA Dharwad Logo"
+                width={447}
+                height={447}
+                decoding="async"
+                fetchPriority="high"
                 className="pointer-events-none h-full w-auto max-w-full object-contain mix-blend-multiply"
               />
             </div>
@@ -173,4 +184,4 @@ export default function Navbar() {
       </nav>
     </>
   );
-}
+});

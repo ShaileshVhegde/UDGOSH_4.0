@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 import { motion } from "framer-motion";
-import { useEffect, useState } from "react";
+import { memo, useEffect, useState } from "react";
 
 interface TimeLeft {
   days: number;
@@ -22,7 +22,7 @@ function getTimeLeft(targetDate: Date): TimeLeft {
   };
 }
 
-export default function CountdownTimer({
+export default memo(function CountdownTimer({
   targetDate,
   className,
 }: {
@@ -105,4 +105,4 @@ export default function CountdownTimer({
       ))}
     </div>
   );
-}
+});

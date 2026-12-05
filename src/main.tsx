@@ -1,26 +1,22 @@
 import { Toaster } from "@/components/ui/sonner";
 import { InstrumentationProvider } from "@/instrumentation.tsx";
-import AuthPage from "@/pages/Auth.tsx";
-import { ConvexAuthProvider } from "@convex-dev/auth/react";
-import { ConvexReactClient } from "convex/react";
 import { MotionConfig } from "framer-motion";
-import { StrictMode, useEffect } from "react";
+import { lazy, StrictMode, Suspense, useEffect } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router";
 import "./index.css";
-import NotFound from "./pages/NotFound.tsx";
 import "./types/global.d.ts";
 import Home from "./pages/Home.tsx";
-import About from "./pages/About.tsx";
-import Events from "./pages/Events.tsx";
-import Schedule from "./pages/Schedule.tsx";
-import Register from "./pages/Register.tsx";
-import Gallery from "./pages/Gallery.tsx";
-import Contact from "./pages/Contact.tsx";
 
-const defaultLocalConvex = "http://localhost:8187"; // convex dev default port
-const convexUrl = (import.meta as any)?.env?.VITE_CONVEX_URL || defaultLocalConvex;
-const convex = new ConvexReactClient(convexUrl as string);
+const About = lazy(() => import("./pages/About.tsx"));
+const Events = lazy(() => import("./pages/Events.tsx"));
+const Schedule = lazy(() => import("./pages/Schedule.tsx"));
+const Register = lazy(() => import("./pages/Register.tsx"));
+const Gallery = lazy(() => import("./pages/Gallery.tsx"));
+const Contact = lazy(() => import("./pages/Contact.tsx"));
+const AuthPage = lazy(() => import("@/pages/Auth.tsx"));
+const NotFound = lazy(() => import("./pages/NotFound.tsx"));
+const ConvexClientShell = lazy(() => import("@/components/ConvexClientShell.tsx"));
 
 function RouteSyncer() {
   const location = useLocation();
@@ -54,23 +50,37 @@ createRoot(document.getElementById("root")!).render(
     */}
     <MotionConfig reducedMotion="never">
       <InstrumentationProvider>
-        <ConvexAuthProvider client={convex}>
-          <BrowserRouter>
-            <RouteSyncer />
+        <BrowserRouter>
+          <RouteSyncer />
+          <Suspense fallback={<div className="min-h-screen bg-ivory" />}>
             <Routes>
               <Route path="/" element={<Home />} />
               <Route path="/about" element={<About />} />
               <Route path="/events" element={<Events />} />
               <Route path="/schedule" element={<Schedule />} />
-              <Route path="/register" element={<Register />} />
+              <Route
+                path="/register"
+                element={
+                  <ConvexClientShell>
+                    <Register />
+                  </ConvexClientShell>
+                }
+              />
               <Route path="/gallery" element={<Gallery />} />
               <Route path="/contact" element={<Contact />} />
-              <Route path="/auth" element={<AuthPage redirectAfterAuth="/" />} />
+              <Route
+                path="/auth"
+                element={
+                  <ConvexClientShell>
+                    <AuthPage redirectAfterAuth="/" />
+                  </ConvexClientShell>
+                }
+              />
               <Route path="*" element={<NotFound />} />
             </Routes>
-          </BrowserRouter>
-          <Toaster />
-        </ConvexAuthProvider>
+          </Suspense>
+        </BrowserRouter>
+        <Toaster />
       </InstrumentationProvider>
     </MotionConfig>
   </StrictMode>,

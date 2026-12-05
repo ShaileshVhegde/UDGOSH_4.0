@@ -12,6 +12,10 @@ export default function PageShell({
 }) {
   return (
     <div className={cn("relative min-h-screen overflow-x-hidden", className)}>
+      <div
+        aria-hidden="true"
+        className="fest-ambient-backdrop pointer-events-none fixed inset-0 -z-10 transform-gpu"
+      />
       <Navbar />
       <main className="relative z-0">{children}</main>
       <Footer />

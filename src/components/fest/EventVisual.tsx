@@ -1,4 +1,4 @@
-import React from "react";
+import { memo } from "react";
 
 interface EventVisualProps {
   name: string;
@@ -6,7 +6,7 @@ interface EventVisualProps {
   className?: string;
 }
 
-export default function EventVisual({ name, category, className = "w-12 h-12" }: EventVisualProps) {
+export default memo(function EventVisual({ name, category, className = "w-12 h-12" }: EventVisualProps) {
   switch (name) {
     case "Solo singing":
     case "Solo Singing":
@@ -384,4 +384,4 @@ export default function EventVisual({ name, category, className = "w-12 h-12" }:
         </svg>
       );
   }
-}
+});

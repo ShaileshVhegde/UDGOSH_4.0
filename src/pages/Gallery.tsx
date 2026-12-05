@@ -77,6 +77,7 @@ export default function Gallery() {
                   alt={image.title}
                   className="w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                   loading="lazy"
+                  decoding="async"
                 />
                 <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-plum/80 to-transparent p-3 opacity-100 sm:opacity-0 sm:transition sm:group-hover:opacity-100">
                   <h3 className="text-xs font-semibold text-white sm:text-sm">{image.title}</h3>
