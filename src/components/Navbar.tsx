@@ -5,10 +5,8 @@ import { Menu, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { Link, useLocation } from "react-router";
 
-const INSTITUTION_LOGO =
-  "https://harmless-tapir-303.convex.cloud/api/storage/0dd0b620-60f9-44f2-9f79-8e93c7d8b422";
-const BCA_COLLEGE_LOGO =
-  "https://harmless-tapir-303.convex.cloud/api/storage/1b48c767-65a6-4f9b-b921-f5235cdbe42f";
+const INSTITUTION_LOGO = "/kle%20left%20image.png";
+const BCA_COLLEGE_LOGO = "/klebca%20right.jpg";
 
 const navLinks = [
   { name: "Home", path: "/" },
@@ -51,20 +49,20 @@ export default function Navbar() {
         <div className="fest-container py-1.5 sm:py-2 lg:py-2.5">
           <div className="flex items-center justify-between gap-2 sm:gap-5 lg:gap-7">
             {/* Left institutional logo (KLE Society) */}
-            <div className="flex h-10 w-10 shrink-0 items-center justify-center sm:h-12 sm:w-12 md:h-14 md:w-14 lg:h-16 lg:w-16">
+            <div className="flex h-8 shrink-0 items-center justify-center sm:h-11 md:h-12 lg:h-14">
               <img
                 src={INSTITUTION_LOGO}
                 alt="KLE Society Institutional Logo"
-                className="h-full w-auto max-w-full object-contain"
+                className="h-full w-auto object-contain"
               />
             </div>
 
             {/* Center college heading with controlled width & prominent balanced typography */}
             <div className="min-w-0 max-w-3xl flex-1 px-1 sm:px-2 text-center">
-              <p className="text-[9.5px] font-bold uppercase tracking-[0.22em] text-plum/80 sm:text-xs">
+              <p className="text-[10px] font-bold uppercase tracking-[0.22em] text-plum/80 sm:text-xs">
                 KLE SOCIETY&apos;S
               </p>
-              <h1 className="font-display text-[11px] min-[380px]:text-xs sm:text-lg md:text-xl lg:text-[1.55rem] font-extrabold leading-tight tracking-[-0.015em] text-[#1B1120] text-balance">
+              <h1 className="font-display text-[13px] min-[380px]:text-[14px] sm:text-xl md:text-2xl lg:text-[1.8rem] font-extrabold leading-tight tracking-[-0.015em] text-[#1B1120] text-balance">
                 COLLEGE OF COMPUTER APPLICATION
               </h1>
               <div className="mt-0.5 flex items-center justify-center gap-1.5 text-[9px] font-bold tracking-wider text-rose sm:text-xs">
@@ -74,12 +72,12 @@ export default function Navbar() {
               </div>
             </div>
 
-            {/* Right KLE BCA Dharwad logo — slightly larger for recognition */}
-            <div className="flex h-11 w-11 shrink-0 items-center justify-center sm:h-13 sm:w-13 md:h-15 md:w-15 lg:h-[4.25rem] lg:w-[4.25rem]">
+            {/* Right KLE BCA Dharwad logo — sized to visually balance the left logo */}
+            <div className="flex h-[3.75rem] w-[3.75rem] -my-3 shrink-0 items-center justify-center sm:h-20 sm:w-20 sm:-my-4 md:h-[5.5rem] md:w-[5.5rem] lg:h-24 lg:w-24">
               <img
                 src={BCA_COLLEGE_LOGO}
                 alt="KLE BCA Dharwad Logo"
-                className="h-full w-auto max-w-full object-contain"
+                className="pointer-events-none h-full w-auto max-w-full object-contain mix-blend-multiply"
               />
             </div>
           </div>
@@ -98,12 +96,11 @@ export default function Navbar() {
         <div className="fest-container">
           <div className="flex h-12 items-center justify-between sm:h-13 lg:h-14">
             <Link to="/" className="group flex items-center gap-2">
-              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-sunshine font-display text-xs font-extrabold text-ink shadow-[0_2.5px_0_0_#e0a800] sm:h-8 sm:w-8 sm:text-xs">
-                4.0
-              </span>
+
               <span className="font-display text-base font-extrabold tracking-tight text-ink sm:text-lg lg:text-xl">
                 UDGOSH
               </span>
+
             </Link>
 
             <div className="hidden items-center gap-1 lg:flex">

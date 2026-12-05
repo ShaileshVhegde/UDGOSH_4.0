@@ -56,7 +56,7 @@ export default function Events() {
         <SectionHeading
           eyebrow="Competitions"
           title="Festival Events"
-          subtitle="5 November 2026 (Sports Day) & 6 November 2026 (Cultural Day)"
+          subtitle="15 December 2026 (Sports Day) & 16 December 2026 (Cultural Day)"
         />
 
         {/* Coordinators */}
@@ -150,7 +150,7 @@ export default function Events() {
                   : "bg-amber-100/70 text-amber-950 hover:bg-amber-200",
               )}
             >
-              Day 1: Sports Day (5 Nov)
+              Day 1: Sports Day (15 Dec)
             </button>
             <button
               type="button"
@@ -162,7 +162,7 @@ export default function Events() {
                   : "bg-pink-100/70 text-rose hover:bg-pink-200",
               )}
             >
-              Day 2: Cultural Day (6 Nov)
+              Day 2: Cultural Day (16 Dec)
             </button>
           </div>
 
@@ -261,7 +261,7 @@ function EventRow({ event, index: _index }: { event: FestivalEvent; index: numbe
                   : "bg-pink-100 text-rose-950 border-pink-300",
               )}
             >
-              {event.dayType === "sports" ? "5 Nov · Sports" : "6 Nov · Cultural"}
+              {event.dayType === "sports" ? "15 Dec · Sports" : "16 Dec · Cultural"}
             </span>
           </div>
         </div>

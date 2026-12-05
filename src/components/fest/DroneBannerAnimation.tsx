@@ -346,22 +346,22 @@ function VerticalPennant({
             opacity="0.95"
           />
 
-          {/* Grand "4.0" focal typography */}
+          {/* Grand "2K26" focal typography */}
           <text
             x="38"
-            y="49"
+            y="46"
             textAnchor="middle"
             fill="#FFFFFF"
             fontFamily="Space Grotesk, sans-serif"
             fontWeight="900"
-            fontSize="34"
-            letterSpacing="-1.2"
+            fontSize="21.5"
+            letterSpacing="-0.8"
             filter={`url(#${idPrefix}-text3DShadow)`}
           >
-            4.0
+            2K26
           </text>
 
-          {/* Specular curved gloss sheen over top of 4.0 */}
+          {/* Specular curved gloss sheen over top of 2K26 */}
           <ellipse
             cx="38"
             cy="33"
@@ -370,7 +370,7 @@ function VerticalPennant({
             fill="rgba(255, 255, 255, 0.16)"
           />
 
-          {/* Secondary festive sub-tag below 4.0 */}
+          {/* Secondary festive sub-tag below 2K26 */}
           <text
             x="38"
             y="65"

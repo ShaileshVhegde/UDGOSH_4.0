@@ -88,42 +88,46 @@ export default function Footer() {
 
         <div className="mt-10 border-t border-white/15 pt-8 text-center text-sm text-white/60">
           <p>&copy; 2026 KLE Society&apos;s BCA College Dharwad. All rights reserved.</p>
-          <p className="mt-4 flex flex-wrap items-center justify-center gap-3">
-            <span>Designed &amp; Developed by</span>
-            <span className="font-semibold text-white">ಶೈಲೇಶ್ ಹೆಗಡೆ</span>
-            <a
-              href="https://www.linkedin.com/in/shailesh-v-hegde"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="LinkedIn"
-              className="rounded-full bg-white/10 p-2 transition hover:bg-sunshine hover:text-ink"
-            >
-              <Linkedin size={14} />
-            </a>
-            <a
-              href="https://www.instagram.com/shailesh__hegde"
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label="Instagram"
-              className="rounded-full bg-white/10 p-2 transition hover:bg-rose"
-            >
-              <Instagram size={14} />
-            </a>
-            <a
-              href="mailto:shaileshhegde3@gmail.com"
-              aria-label="Email"
-              className="rounded-full bg-white/10 p-2 transition hover:bg-butter hover:text-ink"
-            >
-              <Mail size={14} />
-            </a>
-            <a
-              href="tel:+919113962539"
-              aria-label="Phone"
-              className="rounded-full bg-white/10 p-2 transition hover:bg-coral"
-            >
-              <Phone size={14} />
-            </a>
-          </p>
+          <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
+            <span className="inline-flex flex-wrap items-center justify-center gap-1.5">
+              <span>Designed &amp; Developed by</span>
+              <span className="font-semibold text-white">ಶೈಲೇಶ್ ಹೆಗಡೆ</span>
+            </span>
+            <span className="flex flex-wrap items-center justify-center gap-3">
+              <a
+                href="https://www.linkedin.com/in/shailesh-v-hegde"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="LinkedIn"
+                className="rounded-full bg-white/10 p-2 transition hover:bg-sunshine hover:text-ink"
+              >
+                <Linkedin size={14} />
+              </a>
+              <a
+                href="https://www.instagram.com/shailesh__hegde"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram"
+                className="rounded-full bg-white/10 p-2 transition hover:bg-rose"
+              >
+                <Instagram size={14} />
+              </a>
+              <a
+                href="mailto:shaileshhegde3@gmail.com"
+                aria-label="Email"
+                className="rounded-full bg-white/10 p-2 transition hover:bg-butter hover:text-ink"
+              >
+                <Mail size={14} />
+              </a>
+              <a
+                href="tel:+919113962539"
+                aria-label="Phone"
+                className="rounded-full bg-white/10 p-2 transition hover:bg-coral"
+              >
+                <Phone size={14} />
+              </a>
+            </span>
+          </div>
         </div>
       </div>
     </footer>

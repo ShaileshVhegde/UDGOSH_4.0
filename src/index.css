@@ -55,6 +55,7 @@
 
 /* UDGOSH 4.0 — Warm light festival design system */
 :root {
+  color-scheme: light only;
   --radius: 1rem;
   --ivory: #fff8f0;
   --cream: #fff1e0;
@@ -139,6 +140,9 @@
   }
 
   html {
+    color-scheme: light only;
+    background-color: #fff8f0;
+    color: #2a1f2d;
     scroll-behavior: smooth;
   }
 
@@ -150,6 +154,9 @@
 
   body {
     @apply bg-background text-foreground antialiased;
+    color-scheme: light only;
+    background-color: #fff8f0;
+    color: #2a1f2d;
     font-family: var(--font-body);
     background-image:
       radial-gradient(ellipse 80% 50% at 0% 0%, rgba(245, 197, 24, 0.12), transparent 55%),

@@ -58,7 +58,7 @@ export default function Schedule() {
         <SectionHeading
           eyebrow="Timeline"
           title="Event Schedule"
-          subtitle="Two exciting days: Sports Day on 5 November & Cultural Day on 6 November 2026"
+          subtitle="Two exciting days: Sports Day on 15 December & Cultural Day on 16 December 2026"
         />
 
         {/* Day selection tabs */}
@@ -74,7 +74,7 @@ export default function Schedule() {
             )}
           >
             <CalendarDays className="h-4 w-4" />
-            <span>All Days (5 &amp; 6 Nov)</span>
+            <span>All Days (15 &amp; 16 Dec)</span>
           </button>
 
           <button
@@ -88,7 +88,7 @@ export default function Schedule() {
             )}
           >
             <span className="h-2 w-2 rounded-full bg-amber-400" />
-            <span>Day 1: Sports Day (5 Nov 2026)</span>
+            <span>Day 1: Sports Day (15 Dec 2026)</span>
           </button>
 
           <button
@@ -102,7 +102,7 @@ export default function Schedule() {
             )}
           >
             <span className="h-2 w-2 rounded-full bg-rose" />
-            <span>Day 2: Cultural Day (6 Nov 2026)</span>
+            <span>Day 2: Cultural Day (16 Dec 2026)</span>
           </button>
         </div>
 
@@ -119,7 +119,7 @@ export default function Schedule() {
           >
             <div className="flex items-center justify-between">
               <span className="rounded-full bg-amber-200/80 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-amber-950">
-                Day 1 · 5 November 2026
+                Day 1 · 15 December 2026
               </span>
               <span className="text-xs font-bold text-amber-900">Sports Events</span>
             </div>
@@ -138,7 +138,7 @@ export default function Schedule() {
           >
             <div className="flex items-center justify-between">
               <span className="rounded-full bg-pink-200/80 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider text-rose-950">
-                Day 2 · 6 November 2026
+                Day 2 · 16 December 2026
               </span>
               <span className="text-xs font-bold text-rose">Cultural Events</span>
             </div>

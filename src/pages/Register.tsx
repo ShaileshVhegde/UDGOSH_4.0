@@ -64,7 +64,7 @@ export default function Register() {
         <SectionHeading
           eyebrow="Optional form"
           title="Event Registration"
-          subtitle="Register for Sports Day (5 Nov 2026) & Cultural Day (6 Nov 2026)"
+          subtitle="Register for Sports Day (15 Dec 2026) & Cultural Day (16 Dec 2026)"
         />
 
         <motion.div

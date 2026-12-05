@@ -11,7 +11,7 @@ import { ArrowRight, CalendarDays, MapPin, Sparkles, Trophy, Users, Zap } from "
 import { useState } from "react";
 import { Link } from "react-router";
 
-const EVENT_DATE = new Date("2026-11-05T09:00:00");
+const EVENT_DATE = new Date("2026-12-15T09:00:00");
 
 const highlights = [
   {
@@ -128,12 +128,12 @@ export default function Home() {
               >
                 <div className="inline-flex flex-wrap items-center gap-2 rounded-2xl border border-ink/[0.08] bg-white px-3.5 py-2.5 text-sm font-semibold text-ink shadow-[0_3px_0_0_rgba(42,31,45,0.06)]">
                   <CalendarDays className="h-4 w-4 text-rose shrink-0" />
-                  <span>5 &amp; 6 November 2026</span>
+                  <span>15 &amp; 16 December 2026</span>
                   <span className="rounded-full bg-amber-100/90 px-2 py-0.5 text-[11px] font-bold text-amber-950">
-                    5 Nov: Sports
+                    15 Dec: Sports
                   </span>
                   <span className="rounded-full bg-pink-100/90 px-2 py-0.5 text-[11px] font-bold text-rose-950">
-                    6 Nov: Cultural
+                    16 Dec: Cultural
                   </span>
                 </div>
                 <div className="inline-flex items-center gap-2 rounded-2xl border border-ink/[0.08] bg-white px-3.5 py-2.5 text-sm font-medium text-ink/80 shadow-[0_3px_0_0_rgba(42,31,45,0.06)]">
@@ -200,7 +200,7 @@ export default function Home() {
                       Countdown to Sports Day / Day 1
                     </p>
                     <p className="font-display text-lg font-extrabold tracking-tight text-ink sm:text-xl">
-                      5 November 2026
+                      15 December 2026
                     </p>
                   </div>
                 </div>
@@ -219,7 +219,7 @@ export default function Home() {
                 <span className="text-rose">✦</span>
                 <span>
                   Cultural Events take place on{" "}
-                  <strong className="text-rose font-bold">6 November 2026 (Day 2)</strong>
+                  <strong className="text-rose font-bold">16 December 2026 (Day 2)</strong>
                 </span>
                 <span className="text-rose">✦</span>
               </div>
@@ -357,7 +357,7 @@ export default function Home() {
                           : "bg-pink-100 text-rose-950 border border-pink-200",
                       )}
                     >
-                      {event.dayType === "sports" ? "5 Nov · Sports" : "6 Nov · Cultural"}
+                      {event.dayType === "sports" ? "15 Dec · Sports" : "16 Dec · Cultural"}
                     </span>
                   </div>
                   <h3 className="truncate font-display text-base sm:text-lg font-bold text-ink">{event.name}</h3>
