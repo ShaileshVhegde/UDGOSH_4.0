@@ -56,8 +56,8 @@ export default memo(function Navbar() {
               <img
                 src={INSTITUTION_LOGO}
                 alt="KLE Society Institutional Logo"
-                width={270}
-                height={148}
+                width={284}
+                height={154}
                 decoding="async"
                 fetchPriority="high"
                 className="h-full w-auto object-contain"
