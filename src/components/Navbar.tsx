@@ -1,4 +1,5 @@
 import { FestButton } from "@/components/fest/FestButton";
+import { prefetchRoute } from "@/lib/prefetch";
 import { cn } from "@/lib/utils";
 import { AnimatePresence, motion } from "framer-motion";
 import { Menu, X } from "lucide-react";
@@ -119,6 +120,9 @@ export default memo(function Navbar() {
                 <Link
                   key={link.path}
                   to={link.path}
+                  onMouseEnter={() => prefetchRoute(link.path)}
+                  onFocus={() => prefetchRoute(link.path)}
+                  onTouchStart={() => prefetchRoute(link.path)}
                   className={cn(
                     "relative rounded-full px-3.5 py-2 text-sm font-semibold transition-colors",
                     isActive(link.path)
@@ -164,6 +168,9 @@ export default memo(function Navbar() {
                   <Link
                     key={link.path}
                     to={link.path}
+                    onMouseEnter={() => prefetchRoute(link.path)}
+                    onFocus={() => prefetchRoute(link.path)}
+                    onTouchStart={() => prefetchRoute(link.path)}
                     className={cn(
                       "block rounded-2xl px-4 py-3.5 text-base font-semibold",
                       isActive(link.path)

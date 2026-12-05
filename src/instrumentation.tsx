@@ -1,33 +1,7 @@
-import { Button } from "@/components/ui/button";
-import {
-  Collapsible,
-  CollapsibleContent,
-  CollapsibleTrigger,
-} from "@/components/ui/collapsible";
-import {
-  DialogContent,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
-} from "@/components/ui/dialog";
-import { Dialog } from "@radix-ui/react-dialog";
-import { ChevronDown, ExternalLink } from "lucide-react";
-import React, { useEffect, useState } from "react";
+import type { GenericError } from "@/components/ErrorDialog";
+import React, { lazy, Suspense, useEffect, useState } from "react";
 
-type SyncError = {
-  error: string;
-  stack: string;
-  filename: string;
-  lineno: number;
-  colno: number;
-};
-
-type AsyncError = {
-  error: string;
-  stack: string;
-};
-
-type GenericError = SyncError | AsyncError;
+const ErrorDialog = lazy(() => import("@/components/ErrorDialog"));
 
 async function reportError(errorData: {
   error: string;
@@ -37,7 +11,6 @@ async function reportError(errorData: {
   colno?: number;
 }) {
   try {
-    // Hook for custom error reporting if desired; default to console
     console.error("App error:", {
       ...errorData,
       url: window.location.href,
@@ -45,51 +18,6 @@ async function reportError(errorData: {
   } catch (error) {
     console.error("Failed to report error:", error);
   }
-}
-
-function ErrorDialog({
-  error,
-  setError,
-}: {
-  error: GenericError;
-  setError: (error: GenericError | null) => void;
-}) {
-  return (
-    <Dialog
-      defaultOpen={true}
-      onOpenChange={() => {
-        setError(null);
-      }}
-    >
-      <DialogContent className="bg-red-700 text-white max-w-4xl">
-        <DialogHeader>
-          <DialogTitle>Runtime Error</DialogTitle>
-        </DialogHeader>
-        A runtime error occurred.
-        <div className="mt-4">
-          <Collapsible>
-            <CollapsibleTrigger>
-              <div className="flex items-center font-bold cursor-pointer">
-                See error details <ChevronDown />
-              </div>
-            </CollapsibleTrigger>
-            <CollapsibleContent className="max-w-[460px]">
-              <div className="mt-2 p-3 bg-neutral-800 rounded text-white text-sm overflow-x-auto max-h-60 max-w-full [&::-webkit-scrollbar]:hidden [-ms-overflow-style:none] [scrollbar-width:none]">
-                <pre className="whitespace-pre">{error.stack}</pre>
-              </div>
-            </CollapsibleContent>
-          </Collapsible>
-        </div>
-        <DialogFooter>
-          <Button asChild>
-            <a href="#" onClick={(e) => e.preventDefault()}>
-              <ExternalLink /> Dismiss
-            </a>
-          </Button>
-        </DialogFooter>
-      </DialogContent>
-    </Dialog>
-  );
 }
 
 type ErrorBoundaryState = {
@@ -109,22 +37,10 @@ class ErrorBoundary extends React.Component<
   }
 
   static getDerivedStateFromError() {
-    // Update state so the next render will show the fallback UI.
     return { hasError: true };
   }
 
   componentDidCatch(error: Error, info: React.ErrorInfo) {
-    // logErrorToMyService(
-    //   error,
-    //   // Example "componentStack":
-    //   //   in ComponentThatThrows (created by App)
-    //   //   in ErrorBoundary (created by App)
-    //   //   in div (created by App)
-    //   //   in App
-    //   info.componentStack,
-    //   // Warning: `captureOwnerStack` is not available in production.
-    //   React.captureOwnerStack(),
-    // );
     reportError({
       error: error.message,
       stackTrace: error.stack,
@@ -140,15 +56,16 @@ class ErrorBoundary extends React.Component<
 
   render() {
     if (this.state.hasError) {
-      // You can render any custom fallback UI
       return (
-        <ErrorDialog
-          error={{
-            error: "An error occurred",
-            stack: "",
-          }}
-          setError={() => {}}
-        />
+        <Suspense fallback={null}>
+          <ErrorDialog
+            error={{
+              error: "An error occurred",
+              stack: "",
+            }}
+            setError={() => {}}
+          />
+        </Suspense>
       );
     }
 
@@ -183,8 +100,8 @@ export function InstrumentationProvider({
           lineno: event.lineno,
           colno: event.colno,
         });
-      } catch (error) {
-        console.error("Error in handleError:", error);
+      } catch (err) {
+        console.error("Error in handleError:", err);
       }
     };
 
@@ -198,11 +115,11 @@ export function InstrumentationProvider({
         });
 
         setError({
-          error: event.reason.message,
-          stack: event.reason.stack,
+          error: event.reason?.message ?? String(event.reason),
+          stack: event.reason?.stack ?? "",
         });
-      } catch (error) {
-        console.error("Error in handleRejection:", error);
+      } catch (err) {
+        console.error("Error in handleRejection:", err);
       }
     };
 
@@ -214,10 +131,15 @@ export function InstrumentationProvider({
       window.removeEventListener("unhandledrejection", handleRejection);
     };
   }, []);
+
   return (
     <>
       <ErrorBoundary>{children}</ErrorBoundary>
-      {error && <ErrorDialog error={error} setError={setError} />}
+      {error && (
+        <Suspense fallback={null}>
+          <ErrorDialog error={error} setError={setError} />
+        </Suspense>
+      )}
     </>
   );
 }

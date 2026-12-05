@@ -88,11 +88,16 @@ export default memo(function Footer() {
         </div>
 
         <div className="mt-10 border-t border-white/15 pt-8 text-center text-sm text-white/60">
-          <p>&copy; 2026 KLE Society&apos;s BCA College Dharwad. All rights reserved.</p>
+          <p>
+            &copy; 2026 Shailesh Hegde | From Vision to Reality.{" "}
+            <span className="text-white/50">All rights reserved</span>
+          </p>
           <div className="mt-4 flex flex-col items-center justify-center gap-3 sm:flex-row sm:flex-wrap">
             <span className="inline-flex flex-wrap items-center justify-center gap-1.5">
-              <span>Designed &amp; Developed by</span>
-              <span className="font-semibold text-white">ಶೈಲೇಶ್ ಹೆಗಡೆ</span>
+              <span>Designed &amp; Developed with ❤️ by</span>
+              <span className="font-display text-base font-bold text-sunshine sm:text-[17px]">
+                ಶೈಲೇಶ್ ಹೆಗಡೆ
+              </span>
             </span>
             <span className="flex flex-wrap items-center justify-center gap-3">
               <a

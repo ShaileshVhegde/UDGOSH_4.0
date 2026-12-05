@@ -1,3 +1,4 @@
+import { prefetchRoute } from "@/lib/prefetch";
 import { cn } from "@/lib/utils";
 import { Link } from "react-router";
 import type { ReactNode } from "react";
@@ -50,7 +51,14 @@ export function FestButton({
 
   if (to) {
     return (
-      <Link to={to} className={classes} onClick={onClick}>
+      <Link
+        to={to}
+        className={classes}
+        onClick={onClick}
+        onMouseEnter={() => prefetchRoute(to)}
+        onFocus={() => prefetchRoute(to)}
+        onTouchStart={() => prefetchRoute(to)}
+      >
         {children}
       </Link>
     );

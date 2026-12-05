@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { memo, useEffect, useId, useRef, useState } from "react";
 import { motion, type Variants } from "framer-motion";
 
 export type Stage =
@@ -65,7 +65,7 @@ function DroneRotor({ cx, cy }: { cx: number; cy: number }) {
  * Quadcopter with dark plum & festival pink canopy, carbon arms,
  * spinning rotors, blinking navigation beacon, sensor lens, and winch latch.
  */
-function DroneIllustration({ idPrefix }: { idPrefix: string }) {
+const DroneIllustration = memo(function DroneIllustration({ idPrefix }: { idPrefix: string }) {
   return (
     <svg
       viewBox="0 0 120 68"
@@ -158,7 +158,7 @@ function DroneIllustration({ idPrefix }: { idPrefix: string }) {
       <circle cx="63.5" cy="48.5" r="1.2" fill="#F5C518" />
     </svg>
   );
-}
+});
 
 /**
  * Vertical Festival Pennant Component
@@ -427,11 +427,15 @@ export default function DroneBannerAnimation({
     isMobile: false,
   });
 
+  const lastWidthRef = useRef<number>(0);
+
   // Calculate dynamic off-screen entry and exit coordinates relative to container
   useEffect(() => {
-    function computeCoords() {
+    function computeCoords(force = false) {
       if (typeof window === "undefined") return;
       const width = window.innerWidth;
+      if (!force && width === lastWidthRef.current) return;
+      lastWidthRef.current = width;
       const isMobile = width < 640;
 
       let startX = isMobile ? 380 : 850;
@@ -453,9 +457,10 @@ export default function DroneBannerAnimation({
       setCoords({ startX, startY, exitX, exitY, isMobile });
     }
 
-    computeCoords();
-    window.addEventListener("resize", computeCoords);
-    return () => window.removeEventListener("resize", computeCoords);
+    computeCoords(true);
+    const onResize = () => computeCoords(false);
+    window.addEventListener("resize", onResize, { passive: true });
+    return () => window.removeEventListener("resize", onResize);
   }, []);
 
   // Coordinated lifecycle timer: approach -> unroll -> display (5s) -> retract -> exit -> reset

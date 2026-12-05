@@ -1,5 +1,5 @@
-import { Toaster } from "@/components/ui/sonner";
 import { InstrumentationProvider } from "@/instrumentation.tsx";
+import { scheduleIdleRoutePrefetch } from "@/lib/prefetch";
 import { MotionConfig } from "framer-motion";
 import { lazy, StrictMode, Suspense, useEffect } from "react";
 import { createRoot } from "react-dom/client";
@@ -7,6 +7,10 @@ import { BrowserRouter, Route, Routes, useLocation } from "react-router";
 import "./index.css";
 import "./types/global.d.ts";
 import Home from "./pages/Home.tsx";
+
+const Toaster = lazy(() =>
+  import("@/components/ui/sonner").then((m) => ({ default: m.Toaster })),
+);
 
 const About = lazy(() => import("./pages/About.tsx"));
 const Events = lazy(() => import("./pages/Events.tsx"));
@@ -36,6 +40,10 @@ function RouteSyncer() {
     }
     window.addEventListener("message", handleMessage);
     return () => window.removeEventListener("message", handleMessage);
+  }, []);
+
+  useEffect(() => {
+    scheduleIdleRoutePrefetch();
   }, []);
 
   return null;
@@ -80,7 +88,9 @@ createRoot(document.getElementById("root")!).render(
             </Routes>
           </Suspense>
         </BrowserRouter>
-        <Toaster />
+        <Suspense fallback={null}>
+          <Toaster />
+        </Suspense>
       </InstrumentationProvider>
     </MotionConfig>
   </StrictMode>,

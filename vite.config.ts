@@ -14,10 +14,23 @@ export default defineConfig({
   build: {
     rollupOptions: {
       output: {
-        manualChunks: {
-          "react-vendor": ["react", "react-dom", "react-router"],
-          "motion-vendor": ["framer-motion"],
-          "icons-vendor": ["lucide-react"],
+        manualChunks(id) {
+          if (!id.includes("node_modules")) return;
+          if (
+            id.includes("/react/") ||
+            id.includes("\\react\\") ||
+            id.includes("/react-dom/") ||
+            id.includes("\\react-dom\\") ||
+            id.includes("/scheduler/") ||
+            id.includes("\\scheduler\\") ||
+            id.includes("/react-router/") ||
+            id.includes("\\react-router\\")
+          ) {
+            return "react-vendor";
+          }
+          if (id.includes("framer-motion")) return "motion-vendor";
+          if (id.includes("lucide-react")) return "icons-vendor";
+          if (id.includes("@radix-ui")) return "radix-vendor";
         },
       },
     },
