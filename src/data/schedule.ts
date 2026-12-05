@@ -1,26 +1,35 @@
 export type ScheduleKind =
   | "registration"
+  | "ceremony"
   | "competition"
   | "prize"
+  | "conclusion"
   | "greenroom-boys"
   | "greenroom-ladies";
 
 export type ScheduleItem = {
   event: string;
+  details?: string;
   venue: string;
-  time?: string;
-  date?: string;
-  day?: number;
-  dayLabel?: string;
+  date: string;
+  day: 1 | 2;
+  dayLabel: string;
   kind: ScheduleKind;
 };
 
 export const scheduleData: ScheduleItem[] = [
   // Day 1: 15 December 2026 — Sports Day
   {
+    event: "Participant Registration",
+    venue: "College Ground & Sports Ground",
+    date: "15 December 2026",
+    day: 1,
+    dayLabel: "Day 1 — Sports Day",
+    kind: "registration",
+  },
+  {
     event: "Cricket",
     venue: "College Ground",
-    time: "9:00 AM - 3:00 PM",
     date: "15 December 2026",
     day: 1,
     dayLabel: "Day 1 — Sports Day",
@@ -29,103 +38,62 @@ export const scheduleData: ScheduleItem[] = [
   {
     event: "Throwball",
     venue: "Sports Ground",
-    time: "9:30 AM - 2:30 PM",
     date: "15 December 2026",
     day: 1,
     dayLabel: "Day 1 — Sports Day",
     kind: "competition",
   },
+  {
+    event: "Day 1 Conclusion",
+    venue: "College Ground",
+    date: "15 December 2026",
+    day: 1,
+    dayLabel: "Day 1 — Sports Day",
+    kind: "conclusion",
+  },
 
   // Day 2: 16 December 2026 — Cultural Day
   {
-    event: "Registration📝",
+    event: "Participant Registration",
     venue: "Sabha Bhavan",
-    time: "9:00 AM - 10:00 AM",
     date: "16 December 2026",
     day: 2,
     dayLabel: "Day 2 — Cultural Day",
     kind: "registration",
   },
   {
-    event: "Solo singing",
-    venue: "BBA 2nd year",
-    time: "10:00 AM - 11:30 AM",
-    date: "16 December 2026",
-    day: 2,
-    dayLabel: "Day 2 — Cultural Day",
-    kind: "competition",
-  },
-  {
-    event: "Solo Dance",
+    event: "Inauguration Function",
     venue: "Sabha Bhavan",
-    time: "9:30 AM - 11:30 AM",
+    date: "16 December 2026",
+    day: 2,
+    dayLabel: "Day 2 — Cultural Day",
+    kind: "ceremony",
+  },
+  {
+    event: "Cultural Events",
+    details:
+      "Solo singing, Solo Dance, Group Dance, Mehandi, Paper Dress, Photography, Mob Gaming & Reel Making",
+    venue: "Respective Event Venues",
     date: "16 December 2026",
     day: 2,
     dayLabel: "Day 2 — Cultural Day",
     kind: "competition",
   },
   {
-    event: "Group Dance",
-    venue: "Sabha Bhavan",
-    time: "11:30 AM - 2:00 PM",
-    date: "16 December 2026",
-    day: 2,
-    dayLabel: "Day 2 — Cultural Day",
-    kind: "competition",
-  },
-  {
-    event: "Mehandi",
-    venue: "Ground",
-    time: "9:30 AM - 11:30 AM",
-    date: "16 December 2026",
-    day: 2,
-    dayLabel: "Day 2 — Cultural Day",
-    kind: "competition",
-  },
-  {
-    event: "Paper Dress",
-    venue: "Ruby",
-    time: "9:30 AM - 12:00 PM",
-    date: "16 December 2026",
-    day: 2,
-    dayLabel: "Day 2 — Cultural Day",
-    kind: "competition",
-  },
-  {
-    event: "Photography",
-    venue: "Campus & Computer Lab",
-    time: "9:00 AM - 4:00 PM",
-    date: "16 December 2026",
-    day: 2,
-    dayLabel: "Day 2 — Cultural Day",
-    kind: "competition",
-  },
-  {
-    event: "Mob Gaming",
-    venue: "Computer Lab",
-    time: "10:00 AM - 3:00 PM",
-    date: "16 December 2026",
-    day: 2,
-    dayLabel: "Day 2 — Cultural Day",
-    kind: "competition",
-  },
-  {
-    event: "Reel Making",
-    venue: "Campus & Computer Lab",
-    time: "10:00 AM - 3:00 PM",
-    date: "16 December 2026",
-    day: 2,
-    dayLabel: "Day 2 — Cultural Day",
-    kind: "competition",
-  },
-  {
-    event: "Prize Distribution🏆",
+    event: "Final Prize Distribution🏆",
     venue: "Sabha Bhavan Hall",
-    time: "4:00 PM",
     date: "16 December 2026",
     day: 2,
     dayLabel: "Day 2 — Cultural Day",
     kind: "prize",
+  },
+  {
+    event: "Closing Ceremony",
+    venue: "Sabha Bhavan Hall",
+    date: "16 December 2026",
+    day: 2,
+    dayLabel: "Day 2 — Cultural Day",
+    kind: "conclusion",
   },
   {
     event: "*Green Room (Boys)",
@@ -146,4 +114,4 @@ export const scheduleData: ScheduleItem[] = [
 ];
 
 export const scheduleNote =
-  "* Schedule is subject to change. Please check for updates regularly.";
+  "* Event agenda is subject to change. Please check for updates regularly.";

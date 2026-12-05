@@ -74,7 +74,7 @@ export const events: FestivalEvent[] = [
     rules: "1. The competition is an individual event and a participant can submit only one entry\n2. Time allotted: 90 minutes. Participants must complete their designs within the allotted time\n3. Mehendi design should be creative and unique\n4. Participants have to carry their own materials\n5. Bring your Mehendi partner\n6. Mehendi design should be portrayed on one hand till elbow\n7. Participants will be judged on the basis of neatness and creativity\n8. Reference books, printed sheets, mobile phones, or pre-drawn templates are strictly forbidden\n9. The use of stickers, glitter, chemical dyes, or pre-made tattoo stamps results in immediate disqualification\n10. Decision of the judges will be final",
     coordinator: "Prof. Sushmita Revankar",
     contactNumber: "+91 9449367646",
-    S_coordinator: "",
+    S_coordinator: "Sangeeta K",
     S_contactNumber: "",
     date: "16 December 2026",
     day: "Day 2 — Cultural Day",
@@ -120,7 +120,7 @@ export const events: FestivalEvent[] = [
     formLink: "https://forms.gle/7Hy2VrSEy4fHn62L7",
     whatsappLink: "https://chat.whatsapp.com/IsfWMTxvCFEDUK1AJoBF7i?mode=wwt",
     rules: "1. Team size: 1-3 members\n2. Time limit: 2 hours\n3. Video duration: 30-60 seconds\n4. Participants must bring their own devices\n5. Judging criteria: Creativity, editing quality, content relevance, and capturing skills\n6. Decision: The judge’s decision will be final",
-    coordinator: "Prof. Kartik Iti",
+    coordinator: "Prof. Kartik Iti & Prof. Chaitra Jyoti",
     contactNumber: "+91 8277726276",
     S_coordinator: "Ganesh Marati",
     S_contactNumber: "",
@@ -136,7 +136,7 @@ export const events: FestivalEvent[] = [
     formLink: "https://forms.gle/NrPsuRyTQCzJQahE6",
     whatsappLink: "https://chat.whatsapp.com/GV1sCXyqW6TBPzPtGDZ4IL?mode=wwt",
     rules: "1. Team composition: Each team must consist of 2 participants\n2. Material: Participants from each team must bring mobile phones\n3. Games: The games are BGMI and FREEFIRE\n4. Devices: Devices must contain internet connection with high speed\n5. Judgement: The master decision will be final\n6. Disqualification: Team will be disqualified if it fails to provide POV",
-    coordinator: "Prof. Kartik Iti",
+    coordinator: "Prof. Kartik Iti & Prof. Chaitra Jyoti",
     contactNumber: "+91 8277726276",
     S_coordinator: "Praveen Badiger",
     S_contactNumber: "",
@@ -152,7 +152,7 @@ export const events: FestivalEvent[] = [
     formLink: "https://forms.gle/syAUKbRWAVkPy1v59",
     whatsappLink: "https://chat.whatsapp.com/IsfWMTxvCFEDUK1AJoBF7i?mode=wwt",
     rules: "1. Team composition: Each team must consist of 2 participants\n2. Material: Participants from each team can bring mobile phones, Camera, Gimble whatever you use\n3. Instructions: Participants need to capture photos and videos throughout the campus of all the different activities going on the same day. Participants need to submit all captures and present their best 3 captures and 1 reel prepared by them. Participants must explain why they selected those 3 photos as best. Participants can use any app they want for editing\n4. Judgement: The judge decision will be final based on the creativity of the video and capturing skills",
-    coordinator: "Prof. Kartik Iti",
+    coordinator: "Prof. Kartik Iti & Prof. Chaitra Jyoti",
     contactNumber: "+91 8277726276",
     S_coordinator: "Ganesh Marati",
     S_contactNumber: "",
@@ -182,7 +182,10 @@ export const eventCategories = ["All", ...Array.from(new Set(events.map((e) => e
 
 export const globalCoordinators = {
   coordinator: { name: "Prof. Ashwini Hongal", phone: "" },
-  eventCoordinator: { name: "Prof. Vidyadevi Balagi", phone: "+91 9353180090" },
+  eventCoordinators: [
+    { name: "Prof. Vidyadevi Balagi", phone: "+91 9353180090" },
+    { name: "Prof. Harish Kumbar", phone: "+91 8792102154" },
+  ],
   studentCoordinators: [
     { name: "Pragati Khamkar", phone: "+91 9008997981" },
     { name: "Sneha Gupitar", phone: "+91 8088074844" },

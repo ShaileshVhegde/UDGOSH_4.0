@@ -85,18 +85,22 @@ export default function Events() {
               </div>
               <div className="rounded-2xl bg-cream p-4">
                 <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
-                  Event Coordinator
+                  Event Coordinators
                 </p>
-                <p className="mt-2 font-semibold text-ink">
-                  {globalCoordinators.eventCoordinator.name}
-                </p>
-                <a
-                  href={`tel:${globalCoordinators.eventCoordinator.phone.replace(/\s+/g, "")}`}
-                  className="mt-1 inline-flex items-center gap-1.5 text-sm text-rose"
-                >
-                  <Phone className="h-3.5 w-3.5" />
-                  {globalCoordinators.eventCoordinator.phone}
-                </a>
+                <ul className="mt-2 space-y-2">
+                  {globalCoordinators.eventCoordinators.map((c) => (
+                    <li key={c.name}>
+                      <p className="font-semibold text-ink">{c.name}</p>
+                      <a
+                        href={`tel:${c.phone.replace(/\s+/g, "")}`}
+                        className="inline-flex items-center gap-1.5 text-sm text-rose"
+                      >
+                        <Phone className="h-3.5 w-3.5" />
+                        {c.phone}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
               </div>
               <div className="rounded-2xl bg-blush/50 p-4">
                 <p className="text-xs font-bold uppercase tracking-wider text-muted-foreground">
